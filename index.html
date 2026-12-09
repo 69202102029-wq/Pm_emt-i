@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>อ.ดร.อนุวัตน์ เพ็งพุฒ | เวชกิจฉุกเฉิน & สารสนเทศศาสตร์ชีวการแพทย์</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Inter สำหรับภาษาไทยและอังกฤษสไตล์โมเดิร์น -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        mono: ['Inter', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        },
+                        ems: {
+                            50: '#fff1f2',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+    <!-- แถบนำทางด้านบน (Sticky Glassmorphism Header) -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- โลโก้ / ชื่อ -->
+                <a href="#" class="flex items-center space-x-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-sm tracking-wider group-hover:bg-brand-600 transition-colors">
+                        AP
+                    </div>
+                    <span class="font-semibold text-slate-900 tracking-tight text-sm sm:text-base">
+                        Dr. Anuwat Pengput
+                    </span>
+                </a>
+
+                <!-- เมนูสำหรับหน้าจอใหญ่ -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#about" class="hover:text-slate-900 transition-colors">เกี่ยวกับ</a>
+                    <a href="#education" class="hover:text-slate-900 transition-colors">การศึกษา</a>
+                    <a href="#experience" class="hover:text-slate-900 transition-colors">ประสบการณ์ & การสอน</a>
+                    <a href="#skills" class="hover:text-slate-900 transition-colors">ทักษะ</a>
+                    <a href="#publications" class="hover:text-slate-900 transition-colors">ผลงานวิชาการ</a>
+                    <a href="#contact" class="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-brand-600 transition-all shadow-sm">
+                        ติดต่อ
+                    </a>
+                </nav>
+
+                <!-- ปุ่มเมนูสำหรับมือถือ -->
+                <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- เมนู Dropdown สำหรับมือถือ -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#about" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">เกี่ยวกับ</a>
+            <a href="#education" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">การศึกษา</a>
+            <a href="#experience" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">ประสบการณ์ & การสอน</a>
+            <a href="#skills" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">ทักษะ</a>
+            <a href="#publications" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">ผลงานวิชาการ</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-xl text-base font-medium text-brand-600 font-semibold hover:bg-brand-50">ข้อมูลติดต่อ</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-24">
+
+        <!-- ส่วนที่ 1: Hero & Profile Overview -->
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-8 space-y-6">
+                <!-- ป้ายกำกับสถานะ (ผสาน EMS / Paramedic + Biomedical Informatics) -->
+                <div class="inline-flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-ems-50 text-ems-600 border border-rose-200/70">
+                        <span class="w-1.5 h-1.5 rounded-full bg-ems-500 animate-pulse"></span>
+                        ปฏิบัติการฉุกเฉินการแพทย์ (EMS / Paramedic Track)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700 border border-brand-200/70">
+                        Ph.D. in Biomedical Informatics
+                    </span>
+                </div>
+
+                <div class="space-y-2">
+                    <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+                        อาจารย์ ดร.อนุวัตน์ เพ็งพุฒ
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-500 font-normal">
+                        Anuwat Pengput, Ph.D. | นักศึกษาปฏิบัติการฉุกเฉินการแพทย์ & อาจารย์ประจำ
+                    </p>
+                </div>
+
+                <p class="text-slate-600 leading-relaxed text-base sm:text-lg max-w-2xl">
+                    มุ่งเน้นการบูรณาการองค์ความรู้ด้าน <span class="text-slate-900 font-medium">เวชกิจฉุกเฉินและการปฏิบัติการฉุกเฉินการแพทย์ (Emergency Medical Services)</span> ร่วมกับ <span class="text-slate-900 font-medium">สารสนเทศศาสตร์ชีวการแพทย์ ปัญญาประดิษฐ์ (AI) และชีวสถิติ</span> เพื่อยกระดับระบบบริการสุขภาพและนวัตกรรมการแพทย์ฉุกเฉิน
+                </p>
+
+                <!-- ข้อมูลสังกัด -->
+                <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-1.5 text-sm text-slate-600">
+                    <div class="flex items-start gap-2.5">
+                        <i data-lucide="building-2" class="w-4 h-4 text-brand-600 mt-0.5 shrink-0"></i>
+                        <span>สาขาวิชาสาธารณสุขชุมชน & หลักสูตรเวชกิจฉุกเฉิน วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</span>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <i data-lucide="landmark" class="w-4 h-4 text-brand-600 mt-0.5 shrink-0"></i>
+                        <span>คณะสาธารณสุขศาสตร์และสหเวชศาสตร์ สถาบันพระบรมราชชนก กระทรวงสาธารณสุข</span>
+                    </div>
+                </div>
+
+                <!-- ปุ่มลิงก์เครือข่ายวิชาการ & ติดต่อ -->
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium hover:bg-brand-600 transition-all shadow-sm">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        ติดต่อพูดคุย
+                    </a>
+                    <a href="#publications" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-slate-700 border border-slate-200 text-sm font-medium hover:bg-slate-50 hover:border-slate-300 transition-all">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        ดูผลงานวิจัย
+                    </a>
+                    <!-- ไอคอนลิงก์ภายนอก -->
+                    <div class="flex items-center gap-2 pl-1">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 transition-colors">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-blue-600 hover:border-blue-200 transition-colors">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-brand-600 hover:border-brand-200 transition-colors" title="Google Scholar">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- การ์ดโปรไฟล์ด้านขวา -->
+            <div class="lg:col-span-4">
+                <div class="relative rounded-3xl bg-white p-6 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/60 relative">
+                        <img 
+                            src="https://placehold.co/600x600/0f172a/f8fafc?text=Dr.+Anuwat+P." 
+                            alt="อาจารย์ ดร.อนุวัตน์ เพ็งพุฒ"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x600/e2e8f0/334155?text=Profile+Photo';"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-white/90 backdrop-blur-md border border-white/50 text-xs">
+                            <p class="font-semibold text-slate-900">Khon Kaen, Thailand</p>
+                            <p class="text-slate-500">Emergency Medicine & Health Informatics</p>
+                        </div>
+                    </div>
+
+                    <!-- สถิติสรุปย่อ -->
+                    <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                        <div class="p-2.5 rounded-2xl bg-slate-50">
+                            <p class="text-lg font-bold text-slate-900">15+</p>
+                            <p class="text-[11px] text-slate-500">ปีประสบการณ์</p>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-slate-50">
+                            <p class="text-lg font-bold text-slate-900">20+</p>
+                            <p class="text-[11px] text-slate-500">ผลงานวิชาการ</p>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-slate-50">
+                            <p class="text-lg font-bold text-slate-900">9</p>
+                            <p class="text-[11px] text-slate-500">องค์กรวิชาชีพ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 2: ประวัติการศึกษา (Education Timeline) -->
+        <section id="education" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Academic Background</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">ประวัติการศึกษา</h2>
+                </div>
+                <p class="text-sm text-slate-500">เส้นทางการเรียนรู้และวิจัยระดับนานาชาติ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- การ์ดการศึกษา: ปัจจุบัน - ปฏิบัติการฉุกเฉินการแพทย์ -->
+                <div class="p-6 rounded-3xl bg-white border-2 border-ems-500/20 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-ems-50 text-ems-600">กำลังศึกษา / ปัจจุบัน</span>
+                        <span class="text-xs font-medium text-slate-400">Paramedic Track</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">หลักสูตรปฏิบัติการฉุกเฉินการแพทย์</h3>
+                    <p class="text-sm font-medium text-slate-700 mt-1">Emergency Medical Services (EMS)</p>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+                        มุ่งเน้นทักษะการช่วยชีวิตขั้นสูง การประเมินผู้ป่วยฉุกเฉินนอกโรงพยาบาล และการประยุกต์ใช้เทคโนโลยีสารสนเทศทางการแพทย์ในระบบการแพทย์ฉุกเฉิน
+                    </p>
+                </div>
+
+                <!-- ปริญญาเอก -->
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700">2024 (พ.ศ. 2567)</span>
+                        <span class="text-xs font-medium text-slate-400">USA</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Ph.D. in Biomedical Informatics</h3>
+                    <p class="text-sm font-medium text-slate-700 mt-1">University at Buffalo, State University of New York, USA</p>
+                    <p class="text-xs text-slate-500 mt-2">
+                        <span class="font-medium text-slate-700">Dissertation:</span> Development and Use of Cholangiocarcinoma Ontology for Analysis of Risk Factors in a Research Cohort in Thailand
+                    </p>
+                </div>
+
+                <!-- ปริญญาโท (USA) -->
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">2020 (พ.ศ. 2563)</span>
+                        <span class="text-xs font-medium text-slate-400">USA</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">M.S. in Biomedical Informatics</h3>
+                    <p class="text-sm font-medium text-slate-700 mt-1">University at Buffalo, State University of New York, USA</p>
+                    <p class="text-xs text-slate-500 mt-2">
+                        <span class="font-medium text-slate-700">Master Project:</span> Spatial Epidemiological Analysis and Geographical Information System of Opioid Overdoses in New York State
+                    </p>
+                </div>
+
+                <!-- ปริญญาโท (มข.) -->
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">พ.ศ. 2559</span>
+                        <span class="text-xs font-medium text-slate-400">ประเทศไทย</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">สาธารณสุขศาสตรมหาบัณฑิต (ชีวสถิติ)</h3>
+                    <p class="text-sm font-medium text-slate-700 mt-1">คณะสาธารณสุขศาสตร์ มหาวิทยาลัยขอนแก่น</p>
+                    <p class="text-xs text-slate-500 mt-2">
+                        <span class="font-medium text-slate-700">วิทยานิพนธ์:</span> คุณภาพรายงานวิจัยเชิงทดลองแบบสุ่มที่มีกลุ่มควบคุม (RCTs) ในวารสารทางการแพทย์และสาธารณสุขไทย
+                    </p>
+                </div>
+
+                <!-- ปริญญาตรี -->
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">พ.ศ. 2554</span>
+                        <span class="text-xs font-medium text-slate-400">ประเทศไทย</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">สาธารณสุขศาสตรบัณฑิต (สาธารณสุขศาสตร์)</h3>
+                    <p class="text-sm font-medium text-slate-700 mt-1">คณะสาธารณสุขศาสตร์ มหาวิทยาลัยขอนแก่น</p>
+                    <p class="text-xs text-slate-500 mt-2">
+                        <span class="font-medium text-slate-700">การศึกษาพิเศษ:</span> ภาวะสุขภาพจิตในผู้สูงอายุบ้านโพธิ์ทอง อ.นามน จ.กาฬสินธุ์
+                    </p>
+                </div>
+
+                <!-- ปวส. -->
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">พ.ศ. 2552</span>
+                        <span class="text-xs font-medium text-slate-400">ประเทศไทย</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">ปวส. สาธารณสุขศาสตร์ (สาธารณสุขชุมชน)</h3>
+                    <p class="text-sm font-medium text-slate-700 mt-1">วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</p>
+                    <p class="text-xs text-slate-500 mt-2">
+                        <span class="font-medium text-slate-700">วิจัย:</span> การปรับเปลี่ยนพฤติกรรมของกลุ่มเสี่ยงโรคเบาหวานแบบมีส่วนร่วม จ.หนองบัวลำภู
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 3: ประสบการณ์ทำงานและการสอน -->
+        <section id="experience" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- ประสบการณ์ทำงาน (7 คอลัมน์) -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="border-b border-slate-200 pb-4">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Career Path</p>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1">ประสบการณ์ทำงาน</h2>
+                </div>
+
+                <div class="relative border-l-2 border-slate-200 ml-3 space-y-8 py-2">
+                    <!-- รายการ 1 -->
+                    <div class="relative pl-6">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-brand-50"></span>
+                        <span class="text-xs font-semibold text-brand-600">พ.ศ. 2566 – ปัจจุบัน</span>
+                        <h3 class="text-base font-bold text-slate-900 mt-0.5">อาจารย์ & หัวหน้างานการจัดการเรียนการสอน (พ.ศ. 2568 – ปัจจุบัน)</h3>
+                        <p class="text-sm text-slate-600">สาขาวิชาสาธารณสุขชุมชน วิทยาลัยการสาธารณสุขสิรินธร จังหวัดขอนแก่น</p>
+                    </div>
+
+                    <!-- รายการ 2 -->
+                    <div class="relative pl-6">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 ring-4 ring-slate-50"></span>
+                        <span class="text-xs font-semibold text-slate-500">พ.ศ. 2561 – 2567</span>
+                        <h3 class="text-base font-bold text-slate-900 mt-0.5">นักเรียนทุนรัฐบาลกระทรวงสาธารณสุข</h3>
+                        <p class="text-sm text-slate-600">ลาศึกษาต่อระดับปริญญาโท-เอก ณ University at Buffalo, New York, USA (และปฏิบัติงาน Campus Dining and Shop, 2564–2566)</p>
+                    </div>
+
+                    <!-- รายการ 3 -->
+                    <div class="relative pl-6">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 ring-4 ring-slate-50"></span>
+                        <span class="text-xs font-semibold text-slate-500">พ.ศ. 2560 – 2566</span>
+                        <h3 class="text-base font-bold text-slate-900 mt-0.5">นักวิชาการสาธารณสุขชำนาญการ</h3>
+                        <p class="text-sm text-slate-600">สำนักงานสาธารณสุขอำเภอห้วยเม็ก จังหวัดกาฬสินธุ์ กระทรวงสาธารณสุข</p>
+                    </div>
+
+                    <!-- รายการ 4 -->
+                    <div class="relative pl-6">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 ring-4 ring-slate-50"></span>
+                        <span class="text-xs font-semibold text-slate-500">พ.ศ. 2552 – 2560</span>
+                        <h3 class="text-base font-bold text-slate-900 mt-0.5">เจ้าพนักงานสาธารณสุขปฏิบัติงาน / นักวิชาการสาธารณสุขปฏิบัติการ</h3>
+                        <p class="text-sm text-slate-600">โรงพยาบาลส่งเสริมสุขภาพตำบลสงเปลือย อำเภอนามน จังหวัดกาฬสินธุ์</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- การสอนภาคทฤษฎีและปฏิบัติการ (5 คอลัมน์) -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="border-b border-slate-200 pb-4">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ems-600">Teaching & Courses</p>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-1">รายวิชาที่สอน</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- ระดับอนุปริญญา (เวชกิจฉุกเฉิน) -->
+                    <div class="p-5 rounded-2xl bg-white border border-rose-200/80 shadow-sm">
+                        <div class="flex items-center gap-2 text-ems-600 font-semibold text-sm mb-2">
+                            <i data-lucide="ambulance" class="w-4 h-4"></i>
+                            <span>ระดับอนุปริญญา (หลักสูตร ปวส.เวชกิจฉุกเฉิน)</span>
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-1.5">
+                            <li class="flex items-center justify-between">
+                                <span>• การใช้ปัญญาประดิษฐ์อย่างชาญฉลาด</span>
+                                <span class="text-xs text-slate-400">2569–ปัจจุบัน</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- ระดับปริญญาตรี -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center gap-2 text-brand-700 font-semibold text-sm mb-2">
+                            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                            <span>ระดับปริญญาตรี (สาธารณสุขศาสตรบัณฑิต)</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs">AI ในชีวิตยุคดิจิทัล</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs">วิทยาการระบาด</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs">ชีวสถิติ</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs">คอมพิวเตอร์สำหรับงานสาธารณสุข</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs">การวิจัยด้านสาธารณสุข 1-2</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs">อาชีวอนามัยและความปลอดภัย</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs">ภาษาอังกฤษเชิงวิชาการ</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs">การรู้ดิจิทัล</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs">การป้องกันและควบคุมโรค</span>
+                        </div>
+                    </div>
+
+                    <!-- ระดับปริญญาโท -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center gap-2 text-slate-900 font-semibold text-sm mb-2">
+                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                            <span>ระดับปริญญาโท (สาธารณสุขศาสตรมหาบัณฑิต)</span>
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-1.5">
+                            <li class="flex items-center justify-between">
+                                <span>• นวัตกรรมและเทคโนโลยีดิจิทัลในงานสาธารณสุขระดับปฐมภูมิ</span>
+                                <span class="text-xs text-slate-400">2568–ปัจจุบัน</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 4: ทักษะและความเชี่ยวชาญ & สมาชิกองค์กร -->
+        <section id="skills" class="space-y-8">
+            <div class="border-b border-slate-200 pb-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Technical Stack & Affiliations</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">ทักษะทางเทคนิคและสมาชิกองค์กร</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- การเขียนโปรแกรม -->
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm space-y-4">
+                    <div class="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center">
+                        <i data-lucide="terminal" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Programming & Query</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold">Python</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold">R</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold">SQL</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold">SPARQL</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold">Prolog</span>
+                    </div>
+                </div>
+
+                <!-- ซอฟต์แวร์เฉพาะทาง -->
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm space-y-4">
+                    <div class="w-10 h-10 rounded-2xl bg-brand-600 text-white flex items-center justify-center">
+                        <i data-lucide="database" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Biomedical & Data Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-800 text-xs font-medium">Protégé Ontology</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">SAS / STATA / SPSS</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">QGIS / ArcGIS / GeoDA</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium">RevMAN / Covidence / Rayyan</span>
+                    </div>
+                </div>
+
+                <!-- สมาชิกสมาคมวิชาชีพ -->
+                <div class="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-sm space-y-4">
+                    <div class="w-10 h-10 rounded-2xl bg-ems-600 text-white flex items-center justify-center">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">องค์กรและสมาคมวิชาชีพ</h3>
+                    <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+                        <li>• มูลนิธิแพทย์อาสาสมเด็จพระศรีนครินทราบรมราชชนนี (พอ.สว.) (2009–present)</li>
+                        <li>• สภาการสาธารณสุขชุมชน (2016–present)</li>
+                        <li>• The Cochrane Collaboration (2020–present)</li>
+                        <li>• American Medical Informatics Association (AMIA) (2023–present)</li>
+                        <li>• International Society for Biocuration (ISB) & AeHIN</li>
+                        <li>• Sigma Xi, The Scientific Research Honor Society (2025–present)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 5: ผลงานวิชาการ (Interactive Filter Tabs) -->
+        <section id="publications" class="space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-brand-600">Research & Publications</p>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">การเผยแพร่ผลงานวิชาการ</h2>
+                </div>
+                
+                <!-- ปุ่มตัวกรองหมวดหมู่ -->
+                <div class="flex flex-wrap gap-2" id="pub-filters">
+                    <button data-filter="all" class="pub-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition-all">
+                        ทั้งหมด (22)
+                    </button>
+                    <button data-filter="journal" class="pub-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all">
+                        วารสารวิชาการ (7)
+                    </button>
+                    <button data-filter="proceeding" class="pub-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all">
+                        รายงานสืบเนื่อง (4)
+                    </button>
+                    <button data-filter="presentation" class="pub-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all">
+                        นำเสนอผลงาน (11)
+                    </button>
+                </div>
+            </div>
+
+            <!-- รายการผลงานวิชาการ -->
+            <div id="pub-list" class="space-y-3">
+                <!-- Journals -->
+                <div data-category="journal" class="pub-item p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 transition-all">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-semibold">Journal • 2026</span>
+                        <span class="text-xs text-slate-400">J Biomed Semant 17, 2</span>
+                    </div>
+                    <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                        Pengput, A., Diehl, A. Ontology development and use for cholangiocarcinoma risk factors and predictions: a term enrichment data analysis and machine learning classification. 
+                        <a href="https://doi.org/10.1186/s13326-025-00345-2" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline inline-flex items-center gap-0.5 ml-1">
+                            DOI <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div data-category="journal" class="pub-item p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 transition-all">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-semibold">Journal • 2023</span>
+                        <span class="text-xs text-slate-400">Journal of Herbal Medicine</span>
+                    </div>
+                    <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                        Pengput, A., Sucharit, C., Nopsopon, T., Sungthong, B., Pongpirul, K. (2023). Quality of Reporting of Randomized Controlled Trials of Top 10 Herbs Prescribed in Thailand. 
+                        <a href="https://doi.org/10.1016/j.hermed.2023.100739" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline inline-flex items-center gap-0.5 ml-1">
+                            DOI <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </p>
+                </div>
+
+                <div data-category="journal" class="pub-item p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 transition-all">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-semibold">Journal • 2022</span>
+                        <span class="text-xs text-slate-400">Telemedicine and e-Health</span>
+                    </div>
+                    <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                        Pengput, A., and Schwartz G., D. (2022). Telemedicine in Southeast Asia: A Systematic Review. Dec;28(12):1711-1733.
+                    </p>
+                </div>
+
+                <div data-category="journal" class="pub-item p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 transition-all">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-semibold">Journal • 2020</span>
+                        <span class="text-xs text-slate-400">Journal of Infection and Public Health</span>
+                    </div>
+                    <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                        Pengput, A., and Schwartz G., D. (2020). Risk Factors for Opisthorchis Viverrini Infection: A Systematic Review. 13(9):1265-1273.
+                    </p>
+                </div>
+
+                <div data-category="journal" class="pub-item p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 transition-all">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 text-[11px] font-semibold">Journal • 2016–2018</span>
+                        <span class="text-xs text-slate-400">Thai Peer-Reviewed Journals</span>
+                    </div>
+                    <ul class="text-sm text-slate-700 space-y-2">
+                        <li>• Pengput, A., Sucharit, C., Thepkhan, D., & Pramual, P. (2018). Factors associated to reinfection of Opisthorchis Viverrini in Namon district, Kalasin province. <em>Research and Development Health System Journal</em>, 11(1), 403-410.</li>
+                        <li>• Pengput, A., & Pramual, P. (2017). Factors Associated with the Risk of Pesticide Residues by Cholinesterase Blood Test of Agriculturists in Songplueay Sub-district. <em>KKU Journal for Public Health Research</em>, 10(1), 47-62.</li>
+                        <li>• Pengput, A., & Pattanittum, P. (2016). Quality of Reporting Randomized Controlled Trials in Thai Health Care Journals: A Systematic Review. <em>Srinagarind Medical Journal</em>, 31(3), 320-327.</li>
+                    </ul>
+                </div>
+
+                <!-- Proceedings -->
+                <div data-category="proceeding" class="pub-item p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-indigo-300 transition-all">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold">Proceeding • 2024</span>
+                        <span class="text-xs text-slate-400">MedInfo 2023 • Sydney, Australia</span>
+                    </div>
+                    <p class="text-sm text-slate-800 font-medium leading-relaxed">
+                        Pengput, A., & Ceusters, W. (2024). Setting the Scene to Link SNOMED CT to Realism-Based Ontologies. <em>Studies in health technology and informatics</em>, 310, 84–88.
+                    </p>
+                </div>
+
+                <div data-category="proceeding" class="pub-item p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-indigo-300 transition-all">
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold">Proceedings • 2022–2023</span>
+                        <span class="text-xs text-slate-400">FOIS & ICBO Conferences</span>
+                    </div>
+                    <ul class="text-sm text-slate-700 space-y-2">
+                        <li>• Ceusters, W., & Pengput, A. (2023). Axiomatizing SNOMED CT Disorders: Should There Be Room for Interpretation?. <em>FOIS 2023</em>, Sherbrooke, Canada, 377, 140–154.</li>
+                        <li>• Rabenberg, M., Pengput, A., & Ceusters, W. (2023). An Extendible Realism-Based Ontology for Kinship. <em>ICBO 2023</em>, Brasilia, Brazil, 3603, 25–35.</li>
+                        <li>• Pengput, A., & Diehl D., A. (2022). Ontology Representation for Cholangiocarcinoma. <em>ICBO 2022</em>, University of Michigan, Ann Arbor, USA.</li>
+                    </ul>
+                </div>
+
+                <!-- Presentations -->
+                <div data-category="presentation" class="pub-item p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-amber-300 transition-all">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-semibold">Presentations • 2014–2025</span>
+                        <span class="text-xs text-slate-400">11 International & National Conferences</span>
+                    </div>
+                    <ul class="text-sm text-slate-700 space-y-2">
+                        <li>• <strong>2025:</strong> Factors Associated with the Consumption of Dietary Supplements for Weight Loss in Thailand: A Systematic Review. <em>2nd International Conference of PHAS</em>, Bangkok.</li>
+                        <li>• <strong>2024:</strong> Cholangiocarcinoma-associated risk factors identified by ontology term enrichment analysis. <em>17th Annual International Biocuration Conference</em>, India.</li>
+                        <li>• <strong>2024:</strong> Advanced Data Analysis for Cholangiocarcinoma Prediction. <em>University at Buffalo Student Showcase</em>, NY, USA.</li>
+                        <li>• <strong>2023:</strong> Ontology-Assisted Data Analysis for Cholangiocarcinoma. <em>AMIA 2023 Informatics Summit</em>, Seattle, USA.</li>
+                        <li>• <strong>2022:</strong> Development of Axiomatization for the Cholangiocarcinoma Ontology Using Common Logic Interchange Format. <em>ICBO 2022</em>, Michigan, USA.</li>
+                        <li>• <strong>2017:</strong> Quality of Reporting of RCTs of Top Thai Herb Consume. <em>Academic Conference of Ministry of Public Health 2017</em>, Bangkok.</li>
+                        <li>• <strong>2015:</strong> Factors Associated with the Risk of Pesticide Residues (<strong>Awarded: First runner-up best oral presentation</strong>). <em>Health Network in Health Region 7</em>, Kalasin.</li>
+                        <li>• <strong>2015:</strong> Quality of Published RCTs in Thai Health Care Journals. <em>The 23rd Cochrane Colloquium</em>, Vienna, Austria.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนที่ 6: ติดต่อ (Contact Card) -->
+        <section id="contact" class="rounded-3xl bg-slate-900 text-white p-8 sm:p-12 shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-brand-300">
+                        Contact & Collaboration
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">
+                        พร้อมสำหรับการแลกเปลี่ยนเรียนรู้และวิจัยร่วมกัน
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                        ติดต่อสอบถามเกี่ยวกับการเรียนการสอน การวิจัยด้านเวชกิจฉุกเฉิน สารสนเทศศาสตร์ชีวการแพทย์ (Biomedical Informatics) ชีวสถิติ หรือการประยุกต์ใช้ AI ในงานสาธารณสุข
+                    </p>
+                    
+                    <div class="pt-2 space-y-2 text-sm text-slate-300">
+                        <p class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-400 mt-1 shrink-0"></i>
+                            <span>90/1 หมู่ 4 ถนนอนามัย ตำบลในเมือง อำเภอเมืองขอนแก่น จังหวัดขอนแก่น 40000</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-3">
+                    <!-- กล่องคัดลอกอีเมล -->
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div class="truncate">
+                                <p class="text-xs text-slate-400">อีเมลทางการ</p>
+                                <p id="email-text" class="text-sm font-medium text-white truncate">anuwat@scphkk.ac.th</p>
+                            </div>
+                        </div>
+                        <button onclick="copyText('anuwat@scphkk.ac.th', 'คัดลอกอีเมลเรียบร้อยแล้ว')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium transition-colors shrink-0">
+                            คัดลอก
+                        </button>
+                    </div>
+
+                    <!-- กล่องคัดลอกเบอร์โทรศัพท์ -->
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ems-500/20 text-ems-500 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">โทรศัพท์มือถือ</p>
+                                <p class="text-sm font-medium text-white">+66 97-107-4698</p>
+                            </div>
+                        </div>
+                        <button onclick="copyText('+66971074698', 'คัดลอกเบอร์โทรศัพท์เรียบร้อยแล้ว')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium transition-colors shrink-0">
+                            คัดลอก
+                        </button>
+                    </div>
+
+                    <!-- ลิงก์วิชาการ -->
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <a href="https://scholar.google.com" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center text-xs font-medium transition-colors">
+                            Google Scholar ↗
+                        </a>
+                        <a href="https://www.researchgate.net" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center text-xs font-medium transition-colors">
+                            ResearchGate ↗
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ส่วนท้าย (Footer) -->
+    <footer class="border-t border-slate-200 bg-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <p>© 2026 อาจารย์ ดร.อนุวัตน์ เพ็งพุฒ (Anuwat Pengput, Ph.D.) • All Rights Reserved.</p>
+            <p>Built with Minimalist Design & Tailwind CSS • Ready for GitHub Pages</p>
+        </div>
+    </footer>
+
+    <!-- กล่องข้อความแจ้งเตือนแบบลอย (Toast Message Box แทน alert()) -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-4 py-3 rounded-2xl bg-slate-900 text-white text-sm font-medium shadow-lg flex items-center gap-2.5 border border-slate-700">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-400"></i>
+            <span id="toast-message">คัดลอกข้อมูลสำเร็จ</span>
+        </div>
+    </div>
+
+    <script>
+        // เริ่มต้นการทำงานของ Lucide Icons
+        lucide.createInterface ? lucide.createInterface() : lucide.createIcons();
+
+        // เปิด-ปิดเมนูมือถือ
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // ปิดเมนูมือถืออัตโนมัติเมื่อคลิกลิงก์
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ระบบตัวกรองผลงานวิชาการ (Publication Filter)
+        const filterButtons = document.querySelectorAll('.pub-btn');
+        const pubItems = document.querySelectorAll('.pub-item');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // อัปเดตสไตล์ปุ่มที่เลือก
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-slate-900', 'text-white');
+                    b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+                });
+                btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+                btn.classList.add('bg-slate-900', 'text-white');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                pubItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // ฟังก์ชันคัดลอกข้อความลง Clipboard พร้อมแสดง Toast แจ้งเตือน
+        function copyText(text, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
